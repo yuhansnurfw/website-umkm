@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
     <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
-    <script src="js/app.js" defer></script>
+    <script type="module" src="js/catalog-api.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#konten">Lewati ke konten utama</a>
@@ -45,21 +45,21 @@
         <div class="section-heading">
           <p class="eyebrow">Katalog Layanan</p>
           <h2 id="produk-title">Katalog Layanan JasaOprek</h2>
-          <p id="produk-status" class="produk-status" aria-live="polite">Produk belum dimuat.</p>
-          <p id="produk-unggulan">Produk unggulan akan ditentukan melalui JavaScript.</p>
-          <p id="ringkasan-kategori">Ringkasan kategori akan dimuat melalui JavaScript.</p>
+          <p id="catalog-status" class="catalog-status" aria-live="polite">Layanan belum dimuat.</p>
+          <p id="produk-unggulan">Layanan unggulan akan muncul setelah data dimuat.</p>
+          <p id="produk-ringkasan">Menunggu data layanan.</p>
         </div>
 
-        <div class="filter-bar" aria-label="Filter kategori produk">
-          <button type="button" class="filter-button is-active" data-filter="Semua">Semua</button>
-          <button type="button" class="filter-button" data-filter="Firmware">Firmware</button>
-          <button type="button" class="filter-button" data-filter="Recovery">Recovery</button>
-          <button type="button" class="filter-button" data-filter="Unbrick">Unbrick</button>
-          <button type="button" class="filter-button" data-filter="Optimasi">Optimasi</button>
-          <button type="button" class="filter-button" data-filter="Hardware">Hardware</button>
+        <div class="filter-bar" role="group" aria-label="Filter kategori layanan">
+          <button type="button" class="filter-button is-active" data-filter="Semua" aria-pressed="true">Semua</button>
+          <button type="button" class="filter-button" data-filter="Firmware" aria-pressed="false">Firmware</button>
+          <button type="button" class="filter-button" data-filter="Recovery" aria-pressed="false">Recovery</button>
+          <button type="button" class="filter-button" data-filter="Unbrick" aria-pressed="false">Unbrick</button>
+          <button type="button" class="filter-button" data-filter="Optimasi" aria-pressed="false">Optimasi</button>
+          <button type="button" class="filter-button" data-filter="Hardware" aria-pressed="false">Hardware</button>
         </div>
 
-        <div id="produk-grid" class="product-grid" aria-live="polite"></div>
+        <div id="produk-dinamis" class="product-grid js-product-grid" aria-live="polite"></div>
       </section>
 
       <section aria-labelledby="produk-pilihan-title">

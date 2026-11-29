@@ -954,7 +954,8 @@ textarea[aria-invalid="true"] {
   margin-block: 0 var(--space-2);
 }
 
-.produk-status {
+.produk-status,
+.catalog-status {
   margin-block: 0 var(--space-2);
   padding: var(--space-2) var(--space-3);
   background: var(--color-cerah);
@@ -962,6 +963,24 @@ textarea[aria-invalid="true"] {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   font-weight: 700;
+}
+
+.catalog-status.loading {
+  background: #e0f2fe;
+  color: #075985;
+  border-color: #7dd3fc;
+}
+
+.catalog-status.success {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #86efac;
+}
+
+.catalog-status.error {
+  background: #fee2e2;
+  color: #991b1b;
+  border-color: #fca5a5;
 }
 
 .filter-bar {
@@ -988,7 +1007,7 @@ textarea[aria-invalid="true"] {
   background: var(--color-cerah, #fbe8ea);
   color: var(--color-primary-strong, #59091c);
   border-color: var(--color-primary, #7b1129);
-  outline: 3px solid rgb(123 17 41 / 20%);
+  outline: 3px solid var(--color-focus, #7b1129);
   outline-offset: 2px;
 }
 
@@ -1011,18 +1030,116 @@ textarea[aria-invalid="true"] {
   text-align: center;
 }
 
-/* Dynamic cards in #produk-grid have no corner .product-badge, so h3 needs no top offset. */
-#produk-grid .product-card h3 {
+.empty-state.loading-state {
+  background: #f0f9ff;
+  border-color: #38bdf8;
+  color: #075985;
+}
+
+.empty-state.error-state {
+  background: #fef2f2;
+  border-color: #b91c1c;
+  color: #991b1b;
+}
+
+.empty-state.error-state p {
+  margin: 0;
+}
+
+.empty-state.error-state .ghost-button {
+  margin-inline: auto;
+}
+
+/* Dynamic cards in #produk-grid and #produk-dinamis use inline flow instead of corner overlay badges. */
+#produk-grid .product-card h3,
+#produk-dinamis .product-card h3 {
   margin-top: 0;
   margin-bottom: var(--space-1);
 }
 
-#produk-grid .product-card .price {
-  margin-top: auto;
-  margin-bottom: var(--space-2);
+#produk-grid .product-card .price,
+#produk-dinamis .product-card .price {
+  margin: 0;
   color: var(--color-primary);
   font-size: 1.1rem;
   font-weight: 700;
+}
+
+.catalog-card {
+  gap: var(--space-2);
+}
+
+.catalog-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center 35%;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-soft);
+}
+
+.catalog-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+}
+
+.catalog-meta .category-note {
+  margin: 0;
+}
+
+.featured-badge {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  background: var(--color-cerah);
+  color: var(--color-primary-strong);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.catalog-card .catalog-desc {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 0.94rem;
+}
+
+.catalog-footer {
+  margin-top: auto;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.catalog-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.catalog-footer .stock-badge {
+  margin-block-start: 0;
+}
+
+.catalog-footer .card-actions {
+  margin-top: 0;
+}
+
+.catalog-footer .card-actions a {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--space-3);
 }
 
 .category-note {
@@ -1078,7 +1195,8 @@ textarea[aria-invalid="true"] {
   color: var(--color-primary, #6f3b1f);
 }
 
-#ringkasan-kategori {
+#ringkasan-kategori,
+#produk-ringkasan {
   margin-block: 0;
   font-weight: 700;
   color: var(--color-primary, #6f3b1f);

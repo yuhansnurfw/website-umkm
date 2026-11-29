@@ -1,0 +1,68 @@
+[
+  {
+    "id": "pasang-custom-rom",
+    "name": "Pasang Custom ROM",
+    "category": "Firmware",
+    "price": 75000,
+    "stock": 10,
+    "featured": true,
+    "description": "Clean flash LineageOS, PixelOS, atau crDroid dengan sistem stabil dan lolos Play Integrity.",
+    "image": "assets/images/Fastboot.jpeg",
+    "alt": "Terminal fastboot Linux saat proses flashing partisi sistem Android"
+  },
+  {
+    "id": "recovery-dan-root",
+    "name": "Recovery & Root",
+    "category": "Recovery",
+    "price": 50000,
+    "stock": 4,
+    "featured": true,
+    "description": "Pemasangan OrangeFox atau TWRP serta integrasi root modern ReSukiSU, Magisk, atau APatch.",
+    "image": "assets/images/Custom_Recovery_OrangeFox.jpeg",
+    "alt": "Antarmuka custom recovery OrangeFox pada perangkat Android"
+  },
+  {
+    "id": "unbrick-qfil-edl-9008",
+    "name": "Unbrick QFIL EDL 9008",
+    "category": "Unbrick",
+    "price": 75000,
+    "stock": 0,
+    "featured": false,
+    "description": "Pemulihan perangkat hardbrick atau mati suri mode darurat EDL 9008 untuk chipset Qualcomm Snapdragon.",
+    "image": "assets/images/RootwithReSUkiSU.jpeg",
+    "alt": "Perangkat Android pulih dengan modul ReSukiSU dan status SELinux Enforcing"
+  },
+  {
+    "id": "debloat-android-vendor",
+    "name": "Debloat Android Vendor",
+    "category": "Optimasi",
+    "price": 35000,
+    "stock": 8,
+    "featured": false,
+    "description": "Pembersihan aplikasi bawaan vendor via ADB shell tanpa membuka bootloader atau risiko bootloop.",
+    "image": "assets/images/ADB.jpeg",
+    "alt": "Workstation teknisi JasaOprek dengan perangkat Android terhubung ADB shell"
+  },
+  {
+    "id": "debloat-windows-ltsc",
+    "name": "Debloat Windows 10/11",
+    "category": "Optimasi",
+    "price": 45000,
+    "stock": 6,
+    "featured": false,
+    "description": "Pembersihan telemetri, layanan latar belakang, dan optimasi RAM agar sistem Windows lebih responsif.",
+    "image": "assets/images/OptimizeMemoryWindows.jpeg",
+    "alt": "Hasil optimasi memori Windows 11 IoT Enterprise LTSC dengan penggunaan RAM 483 MB"
+  },
+  {
+    "id": "dual-boot-windows-linux",
+    "name": "Dual-Boot Windows + Linux",
+    "category": "Optimasi",
+    "price": 90000,
+    "stock": 3,
+    "featured": false,
+    "description": "Instalasi Windows 11 LTSC dan CachyOS atau Debian dengan partisi EFI serta bootloader UEFI rapi.",
+    "image": "assets/images/dualboot.jpeg",
+    "alt": "Menu bootloader UEFI Limine untuk dual-boot CachyOS Linux dan Windows"
+  }
+]
