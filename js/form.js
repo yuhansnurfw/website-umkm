@@ -1,5 +1,6 @@
 "use strict";
 
+// P12: kunci localStorage khusus preferensi non-sensitif
 const STORAGE_KEY = "jasaoprek-p12-preferensi";
 
 const form = document.querySelector("#form-kontak");
@@ -17,6 +18,7 @@ const fields = fieldIds
 
 const radioTopik = document.querySelectorAll('input[name="topik"]');
 
+// P12: cek field.validity dan pasang pesan error kustom lewat setCustomValidity
 function getPesanError(field) {
   if (field.validity.valueMissing) {
     switch (field.id) {
@@ -94,6 +96,7 @@ function validasiRadioTopik() {
   return adaYangDipilih;
 }
 
+// P12: simpan, muat (try-catch anti JSON rusak), dan hapus preferensi di localStorage
 function simpanPreferensi() {
   const preferensi = {
     channel: Array.from(channels)
@@ -167,6 +170,7 @@ if (form) {
     radio.addEventListener("change", () => validasiRadioTopik());
   });
 
+  // P12: cegah reload saat submit, fokus ke field invalid pertama, atau tampilkan preview
   form.addEventListener("submit", (event) => {
     event.preventDefault();
 

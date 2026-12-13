@@ -46,6 +46,7 @@
 
       <p id="status-form" class="status-form" aria-live="polite">Silakan lengkapi formulir konsultasi servis dengan data yang valid.</p>
 
+      <!-- P04 & P12: novalidate matiin balon bawaan, validasi diatur form.js -->
       <form id="form-kontak" novalidate>
         <div class="field">
           <label for="nama">Nama lengkap</label>
@@ -145,6 +146,7 @@
         <button type="submit" id="btn-submit">Validasi dan Preview Pengajuan</button>
       </form>
 
+      <!-- P12: simpan pilihan saluran konsultasi ke localStorage -->
       <section class="panel preferensi-panel" aria-labelledby="preferensi-title">
         <h2 id="preferensi-title">Preferensi Saluran Konsultasi</h2>
         <p>Pilih saluran komunikasi yang Anda sukai untuk menerima pembaruan status pengerjaan perangkat.</p>
@@ -160,6 +162,7 @@
         <p id="status-preferensi" class="status-preferensi" aria-live="polite"></p>
       </section>
 
+      <!-- P12: preview simulasi hasil form (frontend statis tanpa server) -->
       <section class="panel preview-panel" aria-labelledby="preview-title">
         <h2 id="preview-title">Preview Data Pengajuan</h2>
         <pre id="preview-form" class="preview-box" aria-live="polite">Preview akan muncul setelah seluruh form terisi dengan valid.</pre>

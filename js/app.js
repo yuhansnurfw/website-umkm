@@ -1,5 +1,6 @@
 "use strict";
 
+// P10-P11: fondasi katalog array lokal (digantikan catalog-api.js di produk.html)
 const produkUmkm = [
   {
     nama: "Pasang Custom ROM",

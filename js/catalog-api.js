@@ -1,3 +1,4 @@
+// P13: sumber data JSON lokal dan state loading/error biar tidak fetch dobel
 const DATA_URL = "data/products.json";
 
 const catalogStatus = document.querySelector("#catalog-status");
@@ -31,6 +32,7 @@ function setStatus(state, message) {
   catalogStatus.textContent = message;
 }
 
+// P10: format angka ke Rupiah dan cek label status stok
 function formatRupiah(value) {
   const numericValue = Number(value);
   if (!Number.isFinite(numericValue)) {
@@ -57,6 +59,7 @@ function getStockStatus(stock) {
   return { label: `Tersedia (${count})`, className: "" };
 }
 
+// P13: komponen tampilan untuk state loading, empty, dan error + tombol muat ulang
 function createLoadingState() {
   const loading = document.createElement("p");
   loading.classList.add("empty-state", "loading-state");
@@ -92,6 +95,7 @@ function createErrorState(message) {
   return box;
 }
 
+// P11: bikin kartu layanan lewat createElement & textContent biar aman dari XSS
 function createProductCard(product) {
   const card = document.createElement("article");
   card.classList.add("product-card", "catalog-card");
@@ -164,6 +168,7 @@ function createProductCard(product) {
   return card;
 }
 
+// P10: hitung jumlah per kategori dan perbarui ringkasan layanan unggulan
 function buildCategoryBreakdown(items) {
   const counts = {};
   items.forEach((item) => {
@@ -198,6 +203,7 @@ function updateMetaSummaries(allProducts, visibleProducts) {
   }
 }
 
+// P11 & P13: render ulang grid dan saring kategori tanpa menimpa pesan error fetch
 function renderProducts(items) {
   if (!produkGrid || !catalogStatus) {
     return;
@@ -239,6 +245,7 @@ function applyFilter(category) {
   renderProducts(filtered);
 }
 
+// P13: ambil products.json lewat fetch async/await, cek response.ok dan Array.isArray
 async function loadProducts() {
   if (!produkGrid || !catalogStatus || isLoading) {
     return;
@@ -286,6 +293,7 @@ async function loadProducts() {
   }
 }
 
+// P11: terima klik tombol filter dan update status tombol aktif
 tombolFilter.forEach((button) => {
   button.addEventListener("click", (event) => {
     if (isLoading || hasLoadError) {

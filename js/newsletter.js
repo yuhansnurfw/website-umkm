@@ -1,5 +1,6 @@
 "use strict";
 
+// P12: helper simpan langganan newsletter ke localStorage (aman jika form belum dipasang)
 const NEWSLETTER_STORAGE_KEY = "jasaoprek-p12-newsletter";
 
 function simpanLanggananNewsletter(email, frekuensi = "mingguan") {

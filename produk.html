@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Layanan JasaOprek - Website UMKM</title>
+    <!-- P14: Bootstrap CSS ditaruh sebelum style.css biar warna brand sendiri tetap menang -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,6 +39,7 @@
         </ul>
       </nav>
     </header>
+    <!-- P14: layout intro pakai grid Bootstrap (container, row, col-md) -->
     <main id="konten" class="page container py-4">
       <section class="row align-items-center g-4 mb-4" aria-labelledby="layanan-page-title">
         <div class="col-md-7">
@@ -52,6 +54,7 @@
         </div>
       </section>
 
+      <!-- P11 & P13: katalog dinamis & tombol filter diatur catalog-api.js dari products.json -->
       <section class="product-section" aria-labelledby="produk-title">
         <div class="section-heading">
           <p class="eyebrow">Katalog Layanan</p>
@@ -73,6 +76,7 @@
         <div id="produk-dinamis" class="product-grid js-product-grid" aria-live="polite"></div>
       </section>
 
+      <!-- P14: section layanan pilihan pakai card, badge, dan btn Bootstrap -->
       <section class="my-5" aria-labelledby="produk-pilihan-title">
         <h2 id="produk-pilihan-title" class="mb-3">Layanan Pilihan</h2>
 
@@ -124,6 +128,7 @@
         </div>
       </section>
 
+      <!-- P14: FAQ accordion pakai data-bs-toggle dari bootstrap.bundle.min.js -->
       <section class="my-5" aria-labelledby="faq-title">
         <h2 id="faq-title" class="mb-3">FAQ Layanan</h2>
         <div class="accordion" id="faqLayanan">
@@ -168,6 +173,7 @@
         </div>
       </section>
 
+      <!-- P03 & P08: tabel tarif semantik dengan wrapper scroll yang bisa di-Tab -->
       <section aria-labelledby="harga-title">
         <h2 id="harga-title">Kategori Modifikasi Firmware Android</h2>
         <div class="table-scroll" role="region" aria-labelledby="harga-android-caption" tabindex="0">
@@ -257,6 +263,7 @@
     <footer class="site-footer">
       <p>&copy; 2026 JasaOprek. Portofolio teknis oleh Fakhri Yuhans Nurfawwas untuk kebutuhan praktikum.</p>
     </footer>
+    <!-- P14: JS bundle Bootstrap dipasang sebelum module catalog-api.js -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
     <script type="module" src="js/catalog-api.js"></script>
     <script src="js/script.js"></script>

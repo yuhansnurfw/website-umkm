@@ -1,3 +1,4 @@
+// P09: interaksi tombol promo di beranda
 const promo = document.querySelector("#promoButton") || document.querySelector("#promo");
 if (promo) {
   promo.addEventListener("click", () => {
@@ -5,6 +6,7 @@ if (promo) {
   });
 }
 
+// P09: cetak daftar heading ke console buat cek struktur
 const headings = [...document.querySelectorAll("h1, h2, h3")];
 
 console.log("Daftar heading pada halaman JasaOprek:");
@@ -12,6 +14,7 @@ headings.forEach((heading) => {
   console.log(heading.tagName, "-", heading.textContent);
 });
 
+// P11: buka-tutup menu hamburger mobile, tutup saat klik link atau tekan Escape
 const navToggle = document.querySelector(".nav-toggle");
 const navMenu = document.querySelector("#nav-menu");
 

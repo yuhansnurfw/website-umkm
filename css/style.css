@@ -1,3 +1,4 @@
+/* P05: design token warna, jarak, dan radius biar tema konsisten */
 :root {
   --color-primary: #7b1129;
   --color-primary-strong: #59091c;
@@ -88,6 +89,7 @@ code {
   font-size: 0.85rem;
 }
 
+/* P08: skip-link dan garis fokus keyboard (:focus-visible) */
 .skip-link {
   position: absolute;
   top: -5rem;
@@ -163,6 +165,7 @@ button:focus-visible {
   letter-spacing: 1px;
 }
 
+/* P06 & P07: navigasi flexbox mobile + tombol hamburger (jadi X saat aria-expanded true) */
 .nav {
   width: min(100% - 2rem, 60rem);
   margin-inline: auto;
@@ -614,6 +617,7 @@ audio {
   background: var(--color-primary);
 }
 
+/* P14: selaraskan Bootstrap ke warna brand dan cegah konflik button global */
 .card.product-card {
   padding: 0;
   border-color: var(--color-border);
@@ -666,6 +670,7 @@ caption {
   color: var(--color-muted);
 }
 
+/* P07 & P08: wrapper scroll tabel biar bisa digeser di HP dan pakai keyboard */
 .table-scroll {
   max-width: 100%;
   overflow-x: auto;
@@ -999,6 +1004,7 @@ textarea[aria-invalid="true"] {
   text-align: center;
 }
 
+/* P07: breakpoint mobile-first (tablet 42rem, sedang 48rem, desktop 60rem) */
 @media (min-width: 42rem) {
   .nav .nav-toggle {
     display: none;
