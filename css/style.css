@@ -75,6 +75,10 @@ code {
   padding-block: clamp(var(--space-4), 4vw, var(--space-6));
 }
 
+.page.container {
+  padding-inline: 0;
+}
+
 .eyebrow {
   margin: 0 0 var(--space-2);
   color: var(--color-primary);
@@ -115,6 +119,8 @@ button:focus-visible {
 
 .brand {
   display: flex;
+  flex: 1;
+  min-width: 0;
   margin-bottom: 0;
   align-items: center;
   font-weight: 800;
@@ -139,6 +145,7 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
+  min-width: 0;
 }
 
 .brand-name {
@@ -160,20 +167,68 @@ button:focus-visible {
   width: min(100% - 2rem, 60rem);
   margin-inline: auto;
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: var(--space-3);
-  align-items: flex-start;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav .nav-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.nav .nav-toggle:hover {
+  background: var(--color-cerah);
+  border-color: var(--color-primary);
+}
+
+.nav .nav-toggle span {
+  display: block;
+  width: 1.25rem;
+  height: 2px;
+  background: var(--color-primary);
+  border-radius: 2px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.nav .nav-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav .nav-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav .nav-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 .nav ul {
   padding: 0;
   margin: 0;
   list-style: none;
-  display: flex;
+  display: none;
   flex-direction: column;
   gap: var(--space-2);
   flex-wrap: wrap;
   width: 100%;
+}
+
+.nav ul.is-open {
+  display: flex;
 }
 
 .nav li {
@@ -181,7 +236,8 @@ button:focus-visible {
   margin: 0;
 }
 
-.nav a {
+.nav ul a {
+  display: block;
   color: var(--color-text);
   text-decoration: none;
   font-weight: 600;
@@ -191,13 +247,13 @@ button:focus-visible {
   transition: color 0.15s ease, background-color 0.15s ease;
 }
 
-.nav a:hover,
-.nav a:focus {
+.nav ul a:hover,
+.nav ul a:focus {
   color: var(--color-primary);
   background: var(--color-surface-soft);
 }
 
-.nav a[aria-current="page"] {
+.nav ul a[aria-current="page"] {
   padding: var(--space-1) var(--space-2);
   color: var(--color-primary-strong);
   font-weight: 700;
@@ -475,7 +531,6 @@ audio {
   margin-block: var(--space-4);
 }
 
-/* Anchors .product-badge to the card corner. */
 .product-card {
   position: relative;
   display: flex;
@@ -530,7 +585,7 @@ audio {
   flex-wrap: wrap;
 }
 
-.card-actions a {
+.card-actions a:not(.btn) {
   display: inline-block;
   padding: var(--space-2);
   color: var(--color-primary);
@@ -553,9 +608,52 @@ audio {
   background: var(--color-primary-strong);
 }
 
-.card-actions a:not(.button):hover {
+.card-actions a:not(.button):not(.btn):hover {
   color: var(--color-surface);
   background: var(--color-primary);
+}
+
+.card.product-card {
+  padding: 0;
+  border-color: var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.card.product-card h3 {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-bg: var(--color-primary-strong);
+  --bs-btn-hover-border-color: var(--color-primary-strong);
+  --bs-btn-active-bg: var(--color-primary-strong);
+  --bs-btn-active-border-color: var(--color-primary-strong);
+}
+
+.accordion-button {
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.accordion-button:hover {
+  background: var(--color-surface-soft);
+  color: var(--color-primary);
+}
+
+.accordion-button:not(.collapsed) {
+  background: var(--color-cerah);
+  color: var(--color-primary-strong);
+  box-shadow: none;
+}
+
+.accordion-button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  box-shadow: none;
 }
 
 figure {
@@ -586,6 +684,7 @@ caption {
 table {
   width: 100%;
   border-collapse: collapse;
+  caption-side: top;
   margin-block: var(--space-4);
   background: var(--color-surface);
   border-radius: var(--radius-sm);
@@ -900,7 +999,12 @@ textarea[aria-invalid="true"] {
 }
 
 @media (min-width: 42rem) {
+  .nav .nav-toggle {
+    display: none;
+  }
+
   .nav ul {
+    display: flex;
     flex-direction: row;
   }
 
@@ -929,10 +1033,19 @@ textarea[aria-invalid="true"] {
 }
 
 @media (min-width: 60rem) {
+  .brand {
+    flex: 0 1 auto;
+  }
+
   .nav {
+    flex-wrap: nowrap;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+  }
+
+  .nav ul {
+    width: auto;
   }
 
   .product-grid {
@@ -1050,7 +1163,6 @@ textarea[aria-invalid="true"] {
   margin-inline: auto;
 }
 
-/* Dynamic cards in #produk-grid and #produk-dinamis use inline flow instead of corner overlay badges. */
 #produk-grid .product-card h3,
 #produk-dinamis .product-card h3 {
   margin-top: 0;

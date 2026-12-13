@@ -63,7 +63,6 @@ function getPesanError(field) {
 }
 
 function validasiField(field) {
-  // Empty string clears custom validity so the browser re-evaluates native constraints.
   const pesan = getPesanError(field);
   const errorElement = document.querySelector("#" + field.id + "-error");
 
@@ -124,7 +123,6 @@ function muatPreferensi() {
       return;
     }
 
-    // Try-catch defends against corrupted JSON data in storage so the page never crashes.
     const preferensi = JSON.parse(rawData);
     channels.forEach((item) => {
       item.checked = preferensi.channel?.includes(item.value) ?? false;
@@ -183,7 +181,6 @@ if (form) {
 
       form.reportValidity();
 
-      // Focus management directs keyboard users and screen readers to the first invalid field.
       const firstInvalid = form.querySelector(":invalid");
       firstInvalid?.focus();
       return;

@@ -228,7 +228,6 @@ function renderProducts(items) {
 function applyFilter(category) {
   activeCategory = category;
 
-  // Prevent filter clicks from masking an active fetch error with an empty-category message.
   if (hasLoadError) {
     return;
   }
@@ -263,7 +262,6 @@ async function loadProducts() {
     }
 
     const data = await response.json();
-    // Guard against valid JSON payloads that are not an array (e.g. an object or null).
     if (!Array.isArray(data)) {
       throw new Error("Format data JSON harus berupa Array of Objects.");
     }
@@ -290,7 +288,6 @@ async function loadProducts() {
 
 tombolFilter.forEach((button) => {
   button.addEventListener("click", (event) => {
-    // Keep active filter state untouched until catalog data loads successfully.
     if (isLoading || hasLoadError) {
       return;
     }

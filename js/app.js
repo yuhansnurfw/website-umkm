@@ -133,7 +133,6 @@ function buatElemenProduk(produk) {
   removeButton.textContent = "Sembunyikan";
   removeButton.classList.add("ghost-button");
 
-  // Removes the card node from the DOM only; produkUmkm stays intact for re-filtering.
   removeButton.addEventListener("click", () => {
     card.remove();
     produkStatus.textContent = "Satu kartu disembunyikan dari tampilan sementara.";
@@ -151,7 +150,6 @@ function buatEmptyState(kategori) {
 }
 
 function renderProduk(kategoriAktif = "Semua") {
-  // Exit silently when the page does not contain product catalog containers.
   if (!produkGrid || !produkStatus) {
     return;
   }
